@@ -1,16 +1,23 @@
 function getComputerChoice() {
     let num = Math.floor(Math.random() * 3);
-    let choice = "";
+    let compChoice = "";
 
     if (num === 0) {
-        choice = "rock";
+        compChoice = "rock";
     }
     else if (num === 1) {
-        choice = "paper";
+        compChoice = "paper";
     }
     else {
-        choice = "scissors";
+        compChoice = "scissors";
     }
-    return choice;
+    return compChoice;
 }
 console.log(getComputerChoice());
+
+function getHumanChoice() {
+    let humChoice = prompt("Enter your choice, human: ");
+    return humChoice;
+}
+
+console.log(getHumanChoice());
