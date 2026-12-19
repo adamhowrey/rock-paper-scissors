@@ -3,24 +3,81 @@ let humanScore = 0;
 
 function getComputerChoice() {
     let num = Math.floor(Math.random() * 3);
-    let compChoice = "";
+    let choice = "";
 
     if (num === 0) {
-        compChoice = "rock";
+        choice = "rock";
     }
     else if (num === 1) {
-        compChoice = "paper";
+        choice = "paper";
     }
     else {
-        compChoice = "scissors";
+        choice = "scissors";
     }
-    return compChoice;
+    console.log("Computer choice: ", choice);
+
+    return choice;
 }
-console.log(getComputerChoice());
 
 function getHumanChoice() {
-    let humChoice = prompt("Enter your choice, human: ");
-    return humChoice;
+    let choice = prompt("Enter your choice, human: ").toLowerCase();
+    console.log("Human choice: ", choice);
+    return choice;
 }
 
-console.log(getHumanChoice());
+function playRound(humanChoice, computerChoice) {
+    let humanWins = false;
+    let tie = false;
+
+    if (humanChoice === "rock") {
+        if (computerChoice === "scissors") {
+            humanWins = true;
+            console.log("You win! Rock beats scissors.");
+        }
+        else if (computerChoice === "rock") {
+            tie = true;
+        }
+        else {
+            console.log("You lose! Paper beats rock.");
+        }
+    }
+    else if (humanChoice === "paper") {
+        if (computerChoice === "rock") {
+            humanWins = true;
+            console.log("You win! Paper beats rock.");
+        }
+        else if (computerChoice === "paper") {
+            tie = true;
+        }
+        else {
+            console.log("You lose! Scissors beats paper.");
+        }
+    }
+    else if (humanChoice === "scissors") {
+        if (computerChoice === "paper") {
+            humanWins = true;
+            console.log("You win! Scissors beat paper.");
+        }
+        else if (computerChoice === "scissors") {
+            tie = true;
+        }
+        else {
+            console.log("You lose! Rock beats scissors.");
+        }
+    }
+
+    if (humanWins) {
+        humanScore++;
+    }
+    else if (tie) {
+        console.log("Uh oh, it's a tie!");
+    }
+    else {
+        computerScore++;
+    }
+
+    console.log("Human score: ", humanScore);
+    console.log("Computer score: ", computerScore);
+}
+
+playRound(getHumanChoice(), getComputerChoice());
