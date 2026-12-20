@@ -1,6 +1,3 @@
-let computerScore = 0;
-let humanScore = 0;
-
 function getComputerChoice() {
     let num = Math.floor(Math.random() * 3);
     let choice = "";
@@ -14,81 +11,95 @@ function getComputerChoice() {
     else {
         choice = "scissors";
     }
-    console.log("Computer choice: ", choice);
-
     return choice;
 }
-
 function getHumanChoice() {
     let choice = prompt("Enter your choice, human: ").toLowerCase();
-    console.log("Human choice: ", choice);
     return choice;
 }
-
 function playRound(humanChoice, computerChoice) {
-    let humanWins = false;
-    let tie = false;
-
+    let gameStats = {
+        humanWins: false,
+        tie: false,
+        winThing: "",
+        loseThing: "",
+        playerChoice: humanChoice,
+        cpuChoice: computerChoice
+    }
     if (humanChoice === "rock") {
         if (computerChoice === "scissors") {
-            humanWins = true;
-            console.log("You win! Rock beats scissors.");
+            gameStats.humanWins = true;
+            gameStats.winThing = "rock";
+            gameStats.loseThing = "scissors";
         }
         else if (computerChoice === "rock") {
-            tie = true;
+            gameStats.tie = true;
         }
         else {
-            console.log("You lose! Paper beats rock.");
+            gameStats.winThing = "paper";
+            gameStats.loseThing = "rock";
         }
     }
     else if (humanChoice === "paper") {
         if (computerChoice === "rock") {
-            humanWins = true;
-            console.log("You win! Paper beats rock.");
+            gameStats.humanWins = true;
+            gameStats.winThing = "paper";
+            gameStats.loseThing = "rock";
         }
         else if (computerChoice === "paper") {
-            tie = true;
+            gameStats.tie = true;
         }
         else {
-            console.log("You lose! Scissors beats paper.");
+            gameStats.winThing = "scissors";
+            gameStats.loseThing = "paper";
         }
     }
     else if (humanChoice === "scissors") {
         if (computerChoice === "paper") {
-            humanWins = true;
-            console.log("You win! Scissors beat paper.");
+            gameStats.humanWins = true;
+            gameStats.winThing = "scissors";
+            gameStats.loseThing = "paper";
         }
         else if (computerChoice === "scissors") {
-            tie = true;
+            gameStats.tie = true;
         }
         else {
-            console.log("You lose! Rock beats scissors.");
+            gameStats.winThing = "rock";
+            gameStats.loseThing = "scissors";
         }
     }
-
-    if (humanWins) {
-        humanScore++;
-    }
-    else if (tie) {
-        console.log("Uh oh, it's a tie!");
-    }
-    else {
-        computerScore++;
-    }
- 
-    console.log("Human score: ", humanScore);
-    console.log("Computer score: ", computerScore);
+    return gameStats;
 }
-
 function playGame() {
+    let roundStats;
+    let humanScore = 0;
+    let compScore = 0;
     for (let i = 0; i < 5; i++) {
+        roundStats = playRound(getHumanChoice(), getComputerChoice());
         console.log("Round: ", i + 1);
-        playRound(getHumanChoice(), getComputerChoice());
+        console.log("Human choice: " + roundStats.playerChoice);
+        console.log("Computer choice: " + roundStats.cpuChoice);
+
+        if (roundStats.humanWins) {
+            console.log("You win! ");
+            console.log(roundStats.winThing + " beats " + roundStats.loseThing);
+            humanScore++;
+        }
+        else if (roundStats.tie) {
+            console.log("Uh oh, it's a tie!");
+        }
+        else {
+            console.log("You lose! ");
+            console.log(roundStats.winThing + " beats " + roundStats.loseThing);
+            compScore++;
+        }
+        console.log("Human score: ", humanScore);
+        console.log("Computer score: ", compScore);
     }
-    if (humanScore > computerScore) {
+    if (humanScore > compScore) {
         console.log("You win!");
     }
-    else if (humanScore < computerScore) {
+    else if (humanScore < compScore) {
         console.log("You lose!");
     }
     else {
@@ -96,5 +107,4 @@ function playGame() {
     }
     console.log("GAME OVER");
 }
-
 playGame();
