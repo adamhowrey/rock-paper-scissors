@@ -75,9 +75,26 @@ function playRound(humanChoice, computerChoice) {
     else {
         computerScore++;
     }
-
+ 
     console.log("Human score: ", humanScore);
     console.log("Computer score: ", computerScore);
 }
 
-playRound(getHumanChoice(), getComputerChoice());
+function playGame() {
+    for (let i = 0; i < 5; i++) {
+        console.log("Round: ", i + 1);
+        playRound(getHumanChoice(), getComputerChoice());
+    }
+    if (humanScore > computerScore) {
+        console.log("You win!");
+    }
+    else if (humanScore < computerScore) {
+        console.log("You lose!");
+    }
+    else {
+        console.log("It's a tie!");
+    }
+    console.log("GAME OVER");
+}
+
+playGame();
