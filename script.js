@@ -1,3 +1,4 @@
+// Selects rock, paper, or scissors based on a random number 
 function getComputerChoice() {
     let num = Math.floor(Math.random() * 3);
     let choice = "";
@@ -8,15 +9,15 @@ function getComputerChoice() {
     else if (num === 1) {
         choice = "paper";
     }
-    else {
+    else if (num == 2) {
         choice = "scissors";
     }
     return choice;
 }
 function getHumanChoice() {
     let choice = prompt("Enter your choice, human: ").toLowerCase();
-    if (choice != "rock" || choice != "paper" || choice != "scissors") {
-        choice = prompt("Choose rock, paper, or scissors please: ");
+    while (choice != "rock" && choice != "paper" && choice != "scissors") {
+        choice = prompt("Choose rock, paper, or scissors please: ").toLowerCase();
     }
     return choice;
 }
